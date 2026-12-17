@@ -5,7 +5,7 @@
         "genre": "Drama",
         "country": "Estados Unidos",
         "duration": 82,
-        "img_url": "https://es.web.img2.acsta.net/medias/nmedia/18/79/45/34/20253823.jpg"
+        "img_url": "https:\/\/es.web.img2.acsta.net\/medias\/nmedia\/18\/79\/45\/34\/20253823.jpg"
     },
     {
         "name": "El Club de los Cinco",
@@ -13,7 +13,7 @@
         "genre": "Comedia",
         "country": "Estados Unidos",
         "duration": 97,
-        "img_url": "https://pics.filmaffinity.com/El_club_de_los_cinco-192309838-large.jpg"
+        "img_url": "https:\/\/pics.filmaffinity.com\/El_club_de_los_cinco-192309838-large.jpg"
     },
     {
         "name": "Forrest Gump",
@@ -21,7 +21,7 @@
         "genre": "Drama",
         "country": "Estados Unidos",
         "duration": 142,
-        "img_url": "https://pics.filmaffinity.com/Forrest_Gump-212765827-large.jpg"
+        "img_url": "https:\/\/pics.filmaffinity.com\/Forrest_Gump-212765827-large.jpg"
     },
     {
         "name": "Arrival",
@@ -29,7 +29,7 @@
         "genre": "Ciencia Ficción",
         "country": "Estados Unidos",
         "duration": 116,
-        "img_url": "https://pics.filmaffinity.com/La_llegada-686966912-large.jpg"
+        "img_url": "https:\/\/pics.filmaffinity.com\/La_llegada-686966912-large.jpg"
     },
     {
         "name": "As Bestas",
@@ -37,6 +37,14 @@
         "genre": "Drama",
         "country": "España",
         "duration": 137,
-        "img_url": "https://pics.filmaffinity.com/As_bestas-275688233-large.jpg"
+        "img_url": "https:\/\/pics.filmaffinity.com\/As_bestas-275688233-large.jpg"
+    },
+    {
+        "name": "Titanic",
+        "year": "1899",
+        "genre": "drama",
+        "country": "EEUU",
+        "duration": "189",
+        "url": "https:\/\/google.com"
     }
 ]

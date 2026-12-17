@@ -30,6 +30,10 @@ Route::middleware('year')->group(function() {
         Route::get('sortFilms',[FilmController::class, "listSortFilms"])->name('listSortFilms');
         Route::get('countFilms',[FilmController::class, "listCountFilms"])->name('listCountFilms');
     });
+    Route::group(['prefix'=>'filmin'], function(){
+        // Routes included with prefix "film"
+        Route::post('createFilm',[FilmController::class, "createFilm"])->name('createFilm');
+    });
 });
 
 

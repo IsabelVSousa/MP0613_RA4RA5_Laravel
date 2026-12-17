@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Storage;
 
+use Illuminate\Http\Request;
+
+
 class FilmController extends Controller
 {
 
@@ -99,10 +102,10 @@ class FilmController extends Controller
 
         //list based on year or genre informed
         foreach ($films as $film) {
-            if ( !is_null($genre) && strtolower($film['genre']) == strtolower($genre)) {
+            if (!is_null($genre) && strtolower($film['genre']) == strtolower($genre)) {
                 $title = "Listado de todas las pelis filtrado x categoria";
                 $films_filtered[] = $film;
-            } 
+            }
         }
         return view("films.list", ["films" => $films_filtered, "title" => $title]);
     }
@@ -135,11 +138,11 @@ class FilmController extends Controller
      */
     public function listSortFilms()
     {
-      
+
         $title = "Listado de Pelis Nuevas a Antiguas";
         $films = FilmController::readFilms();
 
-        usort($films, fn($a, $b) => $b['year'] <=> $a['year'] );
+        usort($films, fn($a, $b) => $b['year'] <=> $a['year']);
 
         return view('films.list', ["films" => $films, "title" => $title]);
     }
@@ -152,5 +155,85 @@ class FilmController extends Controller
         $count = count($films);
 
         return view('films.count', ["count" => $count, "title" => $title]);
+    }
+
+    public function isFilm($name = null)
+    {
+        // with name createFilm
+        // i. check if film name exists calling isFilm funcƟon
+        // ii. if it does not exist,
+        // 1. add it and show all films calling listFilms funcƟon
+        // iii. if it exists,
+        // 1. go to welcome page showing proper error
+
+        if (empty($name)) {
+            return false;
+        }
+
+        $films = self::readFilms();
+
+        foreach ($films as $film) {
+
+            if (strtolower(trim($film['name'])) === strtolower(trim($name))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function createfilm(Request $request)
+    {
+        // Obtener todos los datos
+        $datos = $request->all();
+
+        // Obtener valores específicos
+        $name = $request->input('name');
+        $year = $request->input('year');
+        $genre = $request->get('genre');
+        $country = $request->get('country');
+        $duration = $request->get('duration');
+        $url = $request->get('url');
+
+        // Validar datos
+        $validado = $request->validate([
+            'name' => 'required|string|max:255',
+            'year' => 'required|integer|min:1800|max:' . date('Y'),
+            'genre' => 'sometimes|in:accion,comedia,drama',
+            'country' => 'required|string|max:255',
+            'duration' =>  'required|integer|min:100|max:500',
+            'url' => ['required', 'url'],
+        ]);
+
+        if ($this->isFilm($validado['name'])) {
+            //$title = "Esta pelicula ya existe";
+            //return view('welcome', ["title" => $title]);
+            return redirect('/')
+                ->with('error', 'Película ya existente');
+        }
+
+        // dd($request);
+
+        $films = self::readFilms();
+
+        $films[] = [
+            'name' => $validado['name'],
+            'year' => $validado['year'],
+            'genre' => $validado['genre'] ?? null,
+            'country' => $validado['country'],
+            'duration' => $validado['duration'],
+            'url' => $validado['url'],
+        ];
+
+        Storage::disk('public')->put(
+            'films.json',
+            json_encode($films, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+        );
+
+        //generar el json??
+        // Redirigir con mensaje de éxito
+        dd($request);
+        return redirect()->route('listFilms')
+            ->with('success', 'Película creada correctamente');
     }
 }
