@@ -199,9 +199,9 @@ class FilmController extends Controller
         $validado = $request->validate([
             'name' => 'required|string|max:255',
             'year' => 'required|integer|min:1800|max:' . date('Y'),
-            'genre' => 'sometimes|in:accion,comedia,drama',
+            'genre' => 'sometimes|in:Accion,Comedia,rama',
             'country' => 'required|string|max:255',
-            'duration' =>  'required|integer|min:100|max:500',
+            'duration' =>  'required|integer|min:30|max:500',
             'url' => ['required', 'url'],
         ]);
 
@@ -216,23 +216,26 @@ class FilmController extends Controller
 
         $films = self::readFilms();
 
-        $films[] = [
-            'name' => $validado['name'],
-            'year' => $validado['year'],
-            'genre' => $validado['genre'] ?? null,
-            'country' => $validado['country'],
-            'duration' => $validado['duration'],
-            'url' => $validado['url'],
-        ];
+        // $films[] = [
+        //     'name' => $validado['name'],
+        //     'year' => $validado['year'],
+        //     'genre' => $validado['genre'] ?? null,
+        //     'country' => $validado['country'],
+        //     'duration' => $validado['duration'],
+        //     'url' => $validado['url'],
+        // ];
 
-        Storage::disk('public')->put(
-            'films.json',
-            json_encode($films, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
-        );
+        $films[] = $validado;
+
+        Storage::put('/public/films.json', json_encode($films));
+
+        // Storage::disk('public')->put(
+        //     'films.json',
+        //     json_encode($films, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+        // );
 
         //generar el json??
         // Redirigir con mensaje de éxito
-        dd($request);
         return redirect()->route('listFilms')
             ->with('success', 'Película creada correctamente');
     }
